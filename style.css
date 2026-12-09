@@ -224,13 +224,14 @@ h3,
   justify-content: center;
 }
 
-.hero-ilustrasi .ilustrasi {
-  width: 48%;
-  filter: drop-shadow(0 12px 18px rgba(44, 62, 112, 0.15));
-}
-
-.hero-ilustrasi .ilustrasi:last-child {
-  margin-top: 40px;
+.hero-ilustrasi img {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50% 50% 24px 24px;
+  border: 6px solid var(--putih);
+  box-shadow: 0 16px 36px rgba(44, 62, 112, 0.18);
 }
 
 /* ===== KEUNGGULAN ===== */
@@ -349,10 +350,22 @@ h3,
 }
 
 .gambar-produk {
-  background: linear-gradient(160deg, #eef2fc, #fbf1f4);
   border-radius: 14px;
-  padding: 14px 30px 6px;
+  overflow: hidden;
   margin-bottom: 6px;
+  background: linear-gradient(160deg, #eef2fc, #fbf1f4);
+}
+
+.gambar-produk img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.kartu:hover .gambar-produk img {
+  transform: scale(1.05);
 }
 
 .kartu h3 {
@@ -428,11 +441,11 @@ h3,
   box-shadow: var(--bayangan);
 }
 
-.ikon-keranjang {
+.foto-keranjang {
   width: 70px;
-  background: linear-gradient(160deg, #eef2fc, #fbf1f4);
+  height: 70px;
+  object-fit: cover;
   border-radius: 12px;
-  padding: 6px;
 }
 
 .item-keranjang .info {

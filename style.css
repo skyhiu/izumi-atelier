@@ -36,10 +36,8 @@ h3,
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
-.ikon {
-  width: 18px;
-  height: 18px;
-  vertical-align: -3px;
+.bi {
+  font-size: 17px;
 }
 
 /* ===== HEADER ===== */
@@ -64,9 +62,8 @@ h3,
   gap: 10px;
 }
 
-.logo-ikon .ikon {
-  width: 34px;
-  height: 34px;
+.logo-ikon {
+  font-size: 32px;
   color: var(--biru);
 }
 
@@ -253,9 +250,8 @@ h3,
   font-size: 14px;
 }
 
-.keunggulan .ikon {
-  width: 26px;
-  height: 26px;
+.keunggulan .bi {
+  font-size: 26px;
   color: var(--hijau);
 }
 
@@ -474,10 +470,8 @@ h3,
   cursor: pointer;
 }
 
-.jumlah button .ikon {
-  width: 14px;
-  height: 14px;
-  vertical-align: middle;
+.jumlah button .bi {
+  font-size: 13px;
 }
 
 .jumlah span {

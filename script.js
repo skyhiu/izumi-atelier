@@ -18,35 +18,6 @@ const produkAwal = [
   { id: 10, nama: "Kelana Cabin Luggage", kategori: "Koper", harga: 699000, stok: 4, foto: "img/produk-10.jpg" },
 ];
 
-// ---------- 1b. IKON (SVG garis) ----------
-// Setiap ikon berupa potongan SVG; dipasang ke elemen yang punya atribut data-ikon.
-const IKON = {
-  bag: '<path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
-  grid: '<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>',
-  cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/>',
-  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/>',
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
-  truck: '<path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
-  shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
-  leaf: '<path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19l7-7"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>',
-  minus: '<path d="M5 12h14"/>',
-  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-};
-
-function ikon(nama) {
-  return (
-    '<svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + IKON[nama] + "</svg>"
-  );
-}
-
-function pasangIkon() {
-  document.querySelectorAll("[data-ikon]").forEach(function (el) {
-    el.innerHTML = ikon(el.dataset.ikon);
-  });
-}
-
 const ONGKIR = 20000; // ongkos kirim tetap per pesanan
 const STATUS_PESANAN = ["Menunggu Pembayaran", "Diproses", "Dikirim", "Selesai", "Dibatalkan"];
 
@@ -164,7 +135,7 @@ function tampilkanProduk() {
       '<p class="harga">' + formatRupiah(p.harga) + "</p>" +
       '<p class="stok' + (habis ? " habis" : "") + '">' +
       (habis ? "Stok habis" : "Stok: " + p.stok) + "</p>" +
-      '<button class="btn-utama"' + (habis ? " disabled" : "") + ">" + ikon("cart") + " Tambah</button>";
+      '<button class="btn-utama"' + (habis ? " disabled" : "") + '><i class="bi bi-cart3"></i> Tambah</button>';
 
     kartu.querySelector("button").addEventListener("click", function () {
       tambahKeKeranjang(p.id);
@@ -258,10 +229,10 @@ function tampilkanKeranjang() {
       '<div class="info"><strong>' + p.nama + "</strong><br>" +
       formatRupiah(p.harga) + " × " + item.jumlah + " = " +
       formatRupiah(p.harga * item.jumlah) + "</div>" +
-      '<div class="jumlah"><button class="kurang">' + ikon("minus") + "</button>" +
+      '<div class="jumlah"><button class="kurang"><i class="bi bi-dash-lg"></i></button>' +
       "<span>" + item.jumlah + "</span>" +
-      '<button class="tambah">' + ikon("plus") + "</button></div>" +
-      '<button class="btn-hapus" title="Hapus">' + ikon("trash") + "</button>";
+      '<button class="tambah"><i class="bi bi-plus-lg"></i></button></div>' +
+      '<button class="btn-hapus" title="Hapus"><i class="bi bi-trash3"></i></button>';
 
     baris.querySelector(".kurang").addEventListener("click", () => ubahJumlah(item.id, -1));
     baris.querySelector(".tambah").addEventListener("click", () => ubahJumlah(item.id, 1));
@@ -391,7 +362,6 @@ function ubahStatus(idPesanan, statusBaru) {
 }
 
 // ---------- 9. JALANKAN SAAT HALAMAN DIMUAT ----------
-pasangIkon();
 tampilkanKategori();
 tampilkanProduk();
 perbaruiBadge();

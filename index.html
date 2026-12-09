@@ -10,13 +10,17 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!-- HEADER & NAVIGASI -->
     <header class="header">
       <div class="logo">
-        <span class="logo-ikon" data-ikon="bag"></span>
+        <i class="bi bi-bag logo-ikon"></i>
         <div>
           <span class="logo-nama">Izumi</span>
           <span class="logo-sub">ATELIER</span>
@@ -24,14 +28,14 @@
       </div>
       <nav class="nav">
         <button class="nav-btn aktif" data-halaman="katalog">
-          <span data-ikon="grid"></span> Katalog
+          <i class="bi bi-grid"></i> Katalog
         </button>
         <button class="nav-btn" data-halaman="keranjang">
-          <span data-ikon="cart"></span> Keranjang
+          <i class="bi bi-cart3"></i> Keranjang
           <span id="jumlahKeranjang" class="badge">0</span>
         </button>
         <button class="nav-btn" data-halaman="pesanan">
-          <span data-ikon="receipt"></span> Pesanan
+          <i class="bi bi-receipt"></i> Pesanan
         </button>
       </nav>
     </header>
@@ -50,9 +54,9 @@
         </div>
 
         <div class="keunggulan">
-          <div><span data-ikon="truck"></span><p>Pengiriman ke seluruh Indonesia</p></div>
-          <div><span data-ikon="shield"></span><p>Garansi jahitan 1 tahun</p></div>
-          <div><span data-ikon="leaf"></span><p>Bahan pilihan ramah lingkungan</p></div>
+          <div><i class="bi bi-truck"></i><p>Pengiriman ke seluruh Indonesia</p></div>
+          <div><i class="bi bi-shield-check"></i><p>Garansi jahitan 1 tahun</p></div>
+          <div><i class="bi bi-recycle"></i><p>Bahan pilihan ramah lingkungan</p></div>
         </div>
 
         <div class="judul-bagian">
@@ -62,7 +66,7 @@
 
         <div class="filter">
           <div class="kotak-cari">
-            <span data-ikon="search"></span>
+            <i class="bi bi-search"></i>
             <input type="text" id="cari" placeholder="Cari nama tas..." />
           </div>
           <select id="urutkan">

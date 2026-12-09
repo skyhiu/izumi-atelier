@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Izumi Atelier - Toko Tas Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER & NAVIGASI -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-ikon" data-ikon="bag"></span>
+        <div>
+          <span class="logo-nama">Izumi</span>
+          <span class="logo-sub">ATELIER</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn aktif" data-halaman="katalog">
+          <span data-ikon="grid"></span> Katalog
+        </button>
+        <button class="nav-btn" data-halaman="keranjang">
+          <span data-ikon="cart"></span> Keranjang
+          <span id="jumlahKeranjang" class="badge">0</span>
+        </button>
+        <button class="nav-btn" data-halaman="pesanan">
+          <span data-ikon="receipt"></span> Pesanan
+        </button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- HALAMAN 1: KATALOG -->
+      <section id="katalog" class="halaman aktif">
+        <div class="hero">
+          <div class="hero-teks">
+            <span class="hero-label">Koleksi Musim Dingin 2026</span>
+            <h1>Dibuat untuk Menemani<br /><em>Setiap Langkahmu</em></h1>
+            <p>Tas pilihan dengan bahan berkualitas, desain abadi, dan harga yang jujur.</p>
+            <a href="#daftarProduk" class="btn-hero">Jelajahi Koleksi</a>
+          </div>
+          <div id="heroIlustrasi" class="hero-ilustrasi"></div>
+        </div>
+
+        <div class="keunggulan">
+          <div><span data-ikon="truck"></span><p>Pengiriman ke seluruh Indonesia</p></div>
+          <div><span data-ikon="shield"></span><p>Garansi jahitan 1 tahun</p></div>
+          <div><span data-ikon="leaf"></span><p>Bahan pilihan ramah lingkungan</p></div>
+        </div>
+
+        <div class="judul-bagian">
+          <h2>Katalog Kami</h2>
+          <div class="garis"></div>
+        </div>
+
+        <div class="filter">
+          <div class="kotak-cari">
+            <span data-ikon="search"></span>
+            <input type="text" id="cari" placeholder="Cari nama tas..." />
+          </div>
+          <select id="urutkan">
+            <option value="default">Urutkan</option>
+            <option value="termurah">Harga termurah</option>
+            <option value="termahal">Harga termahal</option>
+          </select>
+        </div>
+
+        <div id="daftarKategori" class="kategori"></div>
+        <div id="daftarProduk" class="grid-produk"></div>
+      </section>
+
+      <!-- HALAMAN 2: KERANJANG & PEMESANAN -->
+      <section id="keranjang" class="halaman">
+        <div class="judul-bagian">
+          <h2>Keranjang Belanja</h2>
+          <div class="garis"></div>
+        </div>
+        <div class="tata-keranjang">
+          <div id="isiKeranjang"></div>
+
+          <div id="panelPesan" class="panel-pesan">
+            <div class="ringkasan">
+              <h3>Ringkasan</h3>
+              <p>Subtotal <span id="subtotal">Rp 0</span></p>
+              <p>Ongkos kirim <span id="ongkir">Rp 0</span></p>
+              <p class="total">Total <span id="total">Rp 0</span></p>
+            </div>
+
+            <form id="formPesanan" class="form-pesanan">
+              <h3>Data Pemesan</h3>
+              <input type="text" id="namaPemesan" placeholder="Nama lengkap" />
+              <input type="tel" id="hpPemesan" placeholder="Nomor HP (contoh: 081234567890)" />
+              <textarea id="alamatPemesan" placeholder="Alamat pengiriman"></textarea>
+              <select id="metodeBayar">
+                <option value="">Pilih metode pembayaran</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="E-Wallet">E-Wallet</option>
+                <option value="COD">COD (Bayar di Tempat)</option>
+              </select>
+              <p id="pesanError" class="error"></p>
+              <button type="submit" class="btn-utama">Pesan Sekarang</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN 3: MANAJEMEN PESANAN -->
+      <section id="pesanan" class="halaman">
+        <div class="judul-bagian">
+          <h2>Manajemen Pesanan</h2>
+          <div class="garis"></div>
+        </div>
+        <p class="keterangan">Daftar pesanan yang masuk. Status pesanan dapat diubah oleh admin toko.</p>
+        <div id="daftarPesanan"></div>
+      </section>
+    </main>
+
+    <!-- NOTIFIKASI -->
+    <div id="notifikasi" class="notifikasi"></div>
+
+    <footer class="footer">
+      <span class="logo-nama">Izumi</span>
+      <p>Digital Store &amp; Order Management &middot; &copy; 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
